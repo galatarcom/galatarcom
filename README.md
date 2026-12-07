@@ -1,16 +1,17 @@
-## Hi there 👋
+<p align="center">
+  <a href="https://galatar.com">
+    <img src="https://raw.githubusercontent.com/galatar/.github/main/profile/logo.png" alt="Logo de Galatar: una torre roja bajo una estrella" width="120">
+  </a>
+</p>
 
-<!--
-**galatarcom/galatarcom** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+<h1 align="center">¡Hola! Esto es Galatar 👋</h1>
 
-Here are some ideas to get you started:
+<p align="center">
+  <strong>Automatiza el trabajo de oficina con ayuda de la IA.</strong><br>
+  Talleres cortos y herramientas de Excel, PDF, Python y agentes para quien no es programador.
+</p>
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+<p align="center">
+  🏰 Los proyectos están en la organización <a href="https://github.com/galatar"><strong>galatar</strong></a><br>
+  🌐 <a href="https://galatar.com">galatar.com</a> · ✉️ <a href="mailto:hola@galatar.com">hola@galatar.com</a>
+</p>
