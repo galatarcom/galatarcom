@@ -12,6 +12,6 @@
 </p>
 
 <p align="center">
-  🏰 Los proyectos están en la organización <a href="https://github.com/galatar"><strong>galatar</strong></a><br>
+  🏰 Los repositorios están en la organización <a href="https://github.com/galatar"><strong>galatar</strong></a><br>
   🌐 <a href="https://galatar.com">galatar.com</a> · ✉️ <a href="mailto:hola@galatar.com">hola@galatar.com</a>
 </p>
