@@ -3,10 +3,53 @@
 **Fecha:** 2026-12-09 · **Proyecto:** `galatar/pdfmaster` (herramienta *Anonimizar y censurar PDF*)
 
 > ⚠️ **Dónde está el cambio.** El anonimizador vive en `galatar/pdfmaster`, no en
-> `galatarcom/galatarcom`, que solo contiene el README del perfil. Esta sesión solo puede
-> escribir y empujar en la rama `arena/8ef6ab0e-galatarcom` de este repo, así que aquí dejo
-> el **parche listo para aplicar** con `git apply` sobre pdfmaster, más esta documentación.
-> El parche se ha probado sobre un clon limpio de `main` de pdfmaster (`git apply --check` ✓).
+> `galatarcom/galatarcom`, que solo contiene el README del perfil.
+
+## Estado de la rama y del PR en pdfmaster
+
+Rama preparada y **commiteada en local** sobre `main` de pdfmaster (`e718cea`):
+
+```
+feature/deteccion-nombres-direcciones
+  └── 0fc3426  feat(anonimizar): botones para detectar nombres de personas y direcciones postales
+      Galabot <hola@galatar.com> · 6 archivos · +628 / −16
+```
+
+**El push a `galatar/pdfmaster` falla con 403**: el token de GitHub disponible en este entorno
+(GitHub App, usuario `galatarcom`) tiene lectura pero no escritura en ese repositorio. También
+fallan por el mismo motivo la creación de la rama vía API (`Resource not accessible by
+integration`) y el fork. No es un problema del código: lo único que falta es permiso de
+escritura (*Contents: write*) para `galatar/pdfmaster` en la conexión de GitHub.
+
+Mientras tanto, la rama está empaquetada aquí:
+
+| Archivo | Para qué sirve |
+| --- | --- |
+| `parches/pdfmaster-feature-deteccion-nombres-direcciones.bundle` | Bundle de git con el commit exacto (autor, mensaje y fecha reales). Se sube con un solo comando. |
+| `parches/0001-pdfmaster-deteccion-nombres-y-direcciones.patch` | Parche plano equivalente, por si se prefiere `git apply`. |
+
+### Cómo subirla cuando haya permiso
+
+```bash
+# Opción A: desde el bundle (conserva hash y autor del commit)
+git clone https://github.com/galatar/pdfmaster.git
+cd pdfmaster
+git fetch /ruta/pdfmaster-feature-deteccion-nombres-direcciones.bundle \
+  feature/deteccion-nombres-direcciones:feature/deteccion-nombres-direcciones
+git push -u origin feature/deteccion-nombres-direcciones
+gh pr create --base main --head feature/deteccion-nombres-direcciones \
+  --title "Anonimizar: botones para detectar nombres de personas y direcciones postales" \
+  --body-file pr-body.md
+```
+
+```bash
+# Opción B: desde el parche
+git switch -c feature/deteccion-nombres-direcciones origin/main
+git apply /ruta/0001-pdfmaster-deteccion-nombres-y-direcciones.patch
+git add -A && git commit -F mensaje.txt && git push -u origin HEAD
+```
+
+El cuerpo del PR está redactado en `pr-body.md` y se puede reutilizar tal cual.
 
 ---
 

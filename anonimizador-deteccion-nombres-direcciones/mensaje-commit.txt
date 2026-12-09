@@ -1,0 +1,26 @@
+feat(anonimizar): botones para detectar nombres de personas y direcciones postales
+
+Añade dos botones de un clic en el panel «2. Buscar datos personales»:
+
+- «Detectar nombres»: nombres de personas en todo el documento.
+- «Detectar direcciones»: direcciones postales (tipo de vía, número, piso,
+  código postal con localidad y la línea «lugar y fecha» de documentos
+  oficiales).
+
+Ambos buscan también en el texto de OCR, proponen las coincidencias en la
+lista de revisión (no censuran nada por sí solos) y las acumulan con las
+detecciones anteriores. El aviso final distingue confianza alta (encaja con
+el diccionario) de confianza baja.
+
+La detección es 100 % local, sin descargas ni peticiones externas: se combinan
+diccionarios de nombres/apellidos y de tipos de vía, la forma del dato
+(2-4 palabras capitalizadas, también en MAYÚSCULAS) y etiquetas de contexto
+(Titular:, Firmado por:, Don/Doña, Sr./Sra.).
+
+- src/types.ts: PiiCategory incluye 'name' y 'address'.
+- src/lib/pii.ts: detectPersonNamesInText y detectPostalAddressesInText,
+  integrados en detectPiiInText con el sistema de tramos reclamados.
+- src/tools/AnonymizeTool.tsx: botones, aviso de resultado, ejecución por
+  categorías y etiquetas/colores nuevos.
+- src/lib/pii.test.ts: 6 tests nuevos (30 en total, todos en verde).
+- README.md y CLAUDE.md: documentación de usuario y de arquitectura.
