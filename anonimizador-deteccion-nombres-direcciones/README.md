@@ -15,11 +15,16 @@ feature/deteccion-nombres-direcciones
       Galabot <hola@galatar.com> · 6 archivos · +628 / −16
 ```
 
-**El push a `galatar/pdfmaster` falla con 403**: el token de GitHub disponible en este entorno
-(GitHub App, usuario `galatarcom`) tiene lectura pero no escritura en ese repositorio. También
-fallan por el mismo motivo la creación de la rama vía API (`Resource not accessible by
-integration`) y el fork. No es un problema del código: lo único que falta es permiso de
-escritura (*Contents: write*) para `galatar/pdfmaster` en la conexión de GitHub.
+**El push a `galatar/pdfmaster` falla con 403.** Comprobaciones realizadas: la escritura funciona
+en la cuenta personal (`galatarcom/galatarcom`) y la API permite **crear issues** en pdfmaster,
+pero las tres vías de contenido git fallan en los repos de la organización `galatar` (push,
+creación de rama por API y fork: `Resource not accessible by integration`). Es decir, la
+instalación de la GitHub App tiene escritura en la cuenta pero no en la organización. Con la
+instalación de la org activa (o un token con acceso de escritura), basta un `git push`.
+
+**Canal de entrega alternativo:** el cambio está publicado además como issue en pdfmaster, con
+las instrucciones de aplicación en dos comandos:
+<https://github.com/galatar/pdfmaster/issues/3>.
 
 Mientras tanto, la rama está empaquetada aquí:
 
